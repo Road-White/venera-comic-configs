@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "key": "xkcd_official_personal",
+      "name": "xkcd (personal, noncommercial)",
+      "version": "1.0.0",
+      "fileName": "xkcd_official_personal.js",
+      "rightsUrl": "https://xkcd.com/license.html",
+      "status": "active",
+      "lastReviewed": "2026-12-28"
+    }
+  ]
+}
