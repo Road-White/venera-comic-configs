@@ -9,6 +9,15 @@
       "rightsUrl": "https://xkcd.com/license.html",
       "status": "active",
       "lastReviewed": "2026-12-28"
+    },
+    {
+      "key": "peppercarrot_official",
+      "name": "Pepper&Carrot (unofficial reader)",
+      "version": "1.0.0",
+      "fileName": "peppercarrot_official.js",
+      "rightsUrl": "https://www.peppercarrot.com/en/documentation/120_License_best_practices.html",
+      "status": "active",
+      "lastReviewed": "2026-12-30"
     }
   ]
 }

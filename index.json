@@ -1,5 +1,11 @@
 [
   {
+    "name": "Pepper&Carrot (unofficial reader)",
+    "fileName": "peppercarrot_official.js",
+    "key": "peppercarrot_official",
+    "version": "1.0.0"
+  },
+  {
     "name": "xkcd (personal, noncommercial)",
     "fileName": "xkcd_official_personal.js",
     "key": "xkcd_official_personal",
