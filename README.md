@@ -27,10 +27,10 @@ Do not claim actual QuickJS device verification until performed.
    rightsUrl and lastReviewed (UTC date), and bump version.
 2. Add an approved local JS file or approved HTTPS plugin URL. Read and verify
    the code before publication; CI does not execute arbitrary or download plugins; only the named reviewed
-   xkcd adapter is run against synthetic fixtures.
+   xkcd and Pepper&Carrot adapters are run against synthetic fixtures.
 3. Run python3 validate.py to generate the compatible index; run
    python3 -m unittest discover -s tests, python3 validate.py --check and
-   node --test tests/xkcd.test.js.
+   node --test tests/*.test.js.
 4. Configure the index URL in Venera's Comic Source settings only after the
    repository is actually hosted and accessible. Private raw URLs may require
    authentication; never embed tokens in URLs. Host only approved metadata
@@ -40,3 +40,30 @@ Weekly CI validates syntax, uniqueness, local file existence, generated index
 and review age (90 days). It does not automatically test third-party websites
 or assume availability; manually check documented source URLs and terms,
 disable stale/broken/unauthorized sources, increment version of changed plugins.
+
+## Pepper&Carrot (independent reader)
+
+[Pepper&Carrot](https://www.peppercarrot.com/en/webcomics/peppercarrot.html)
+by David Revoy and contributors is licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The artwork is unchanged. Each edition retains the full final credits page,
+including translation and proofreading credits. No affiliation or endorsement.
+See the author's [attribution guidance](https://www.peppercarrot.com/en/documentation/120_License_best_practices.html)
+and [October 2026 statement against AI-generated derivatives](https://www.davidrevoy.com/article1178/license-update-ai-derivation-prohibited-on-all-my-art-lore-stories-and-comics).
+This independent adapter is software for displaying original, unmodified image
+files only; no AI-generated artwork, story, translation or derivative is made.
+Episode details also link to the official edition's full attribution page.
+
+Browse or search by English directory title, series name or episode number
+(e.g. ep07 or 第7话). English and 简体中文 appear separately only when listed.
+The [official API guide](https://www.peppercarrot.com/go/documentation/130_API.html)
+describes the low-res path and inclusive numbering. Use the current
+[v1 metadata](https://www.peppercarrot.com/0_sources/episodes-v1.json)
+with name, translated_languages and explicit pages, including GIFs.
+The [official site](https://www.peppercarrot.com/en/) labels cn as Chinese
+(Simplified). One metadata GET per operation. Covers are intentionally blank.
+Only opening an edition returns its page URLs. No image mirror or crawler.
+
+To check an already saved metadata snapshot offline with the real JS API,
+run `VENERA_INIT_JS=/path/to/assets/init.js PEPPER_INDEX_FILE=/path/to/episodes-v1.json node --test tests/peppercarrot.test.js`.
+This checks URL generation only. It does not verify live image delivery or device rendering.
