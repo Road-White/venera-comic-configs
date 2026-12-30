@@ -54,7 +54,8 @@ class PepperCarrotOfficial extends ComicSource {
                 const label = lang === "en" ? "English" : "简体中文"
                 const title = "Pepper&Carrot #" + number + " " + match[2].replace(/-/g, " ") + " · " + label
                 items.push({id: lang + "-" + number, number, lang, title, files, dir: row.name,
-                    link: this._site + "/" + lang + "/webcomic/" + row.name + ".html"})
+                    link: this._site + "/" + lang + "/webcomic/" + row.name + ".html",
+                    attribution: this._site + "/" + lang + "/webcomic-sources/" + row.name + "__files.html"})
             }
         }
         return items.sort((a, b) => b.number - a.number)
@@ -70,7 +71,7 @@ class PepperCarrotOfficial extends ComicSource {
         return {maxPage: 1, comics: matches.map(item => new Comic({
             id: item.id, title: item.title, subtitle: this._credit, cover: "",
             language: item.lang === "cn" ? "zh" : "en", maxPage: item.files.length,
-            description: this._credit + "\n" + item.link
+            description: this._credit + "\n" + item.link + "\n" + item.attribution
         }))}
     }
 
@@ -90,7 +91,7 @@ class PepperCarrotOfficial extends ComicSource {
             const item = await this._find(id)
             return new ComicDetails({title: item.title, cover: "", subtitle: this._credit,
                 url: item.link, maxPage: item.files.length, tags: {License: ["CC BY 4.0"]},
-                description: this._credit + "\n" + item.link +
+                description: this._credit + "\n" + item.link + "\n" + item.attribution +
                     "\nhttps://creativecommons.org/licenses/by/4.0/" +
                     "\nUnmodified artwork. Translation and proofreading credits on the final page." +
                     "\nIndependent reader, no affiliation or endorsement."})

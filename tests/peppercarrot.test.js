@@ -63,6 +63,7 @@ test("details link to original and reader preserves title, animation and final c
     assert.equal(info.url, site+"/cn/webcomic/ep07_Test-Story.html");
     assert.match(info.description, /David Revoy.*CC BY 4.0/);
     assert.match(info.description, /creativecommons.org\/licenses\/by\/4.0/);
+    assert.ok(info.description.includes(site+"/cn/webcomic-sources/ep07_Test-Story__files.html"));
     assert.equal(info.cover, "");
     const result = await source.comic.loadEp("cn-7");
     assert.deepEqual(Array.from(result.images), ["00.jpg","01.gif","02.jpg"].map(s =>

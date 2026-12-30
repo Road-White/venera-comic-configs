@@ -48,7 +48,11 @@ by David Revoy and contributors is licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 The artwork is unchanged. Each edition retains the full final credits page,
 including translation and proofreading credits. No affiliation or endorsement.
-See the author's [attribution guidance](https://www.peppercarrot.com/en/documentation/120_License_best_practices.html).
+See the author's [attribution guidance](https://www.peppercarrot.com/en/documentation/120_License_best_practices.html)
+and [October 2026 statement against AI-generated derivatives](https://www.davidrevoy.com/article1178/license-update-ai-derivation-prohibited-on-all-my-art-lore-stories-and-comics).
+This independent adapter is software for displaying original, unmodified image
+files only; no AI-generated artwork, story, translation or derivative is made.
+Episode details also link to the official edition's full attribution page.
 
 Browse or search by English directory title, series name or episode number
 (e.g. ep07 or 第7话). English and 简体中文 appear separately only when listed.
