@@ -8,7 +8,8 @@
       "fileName": "xkcd_official_personal.js",
       "rightsUrl": "https://xkcd.com/license.html",
       "status": "active",
-      "lastReviewed": "2026-12-28"
+      "lastReviewed": "2026-12-28",
+      "description": "Search exact comic number, e.g. 123 / 输入编号，不支持标题搜索"
     },
     {
       "key": "peppercarrot_official",
@@ -17,7 +18,18 @@
       "fileName": "peppercarrot_official.js",
       "rightsUrl": "https://www.peppercarrot.com/en/documentation/120_License_best_practices.html",
       "status": "active",
-      "lastReviewed": "2026-12-30"
+      "lastReviewed": "2026-12-30",
+      "description": "Search title or episode, e.g. ep07 / 英文标题或第7话"
+    },
+    {
+      "key": "browserling_official_personal",
+      "name": "Browserling Webcomic (personal, noncommercial)",
+      "version": "1.0.0",
+      "fileName": "browserling_official_personal.js",
+      "rightsUrl": "https://comic.browserling.com/",
+      "status": "active",
+      "lastReviewed": "2027-01-01",
+      "description": "Search English title, topic or exact number, e.g. math or 103 / 英文标题、标签或编号"
     }
   ]
 }
