@@ -1,112 +1,54 @@
-# Venera comic source configuration
+# Venera 漫画源配置
 
-Independent repository starter. Venera's actual Comic Source UI consumes
-a JSON array containing name, key, version and fileName, plus optional
-absolute url and bounded plain-text description. Relative JS files are resolved next to index.json. Never add
-unreviewed or unauthorized plugins. Only reviewed, active entries in catalog.json are generated into index.json.
+个人维护的 Venera 漫画源配置仓库。提供可导入的漫画源列表和 JavaScript 适配器。漫画原图由各作品的官方站点提供，授权见各来源说明。适配器由本仓库独立维护，与作品作者及站点无隶属关系。
 
-## First reviewed source: xkcd (personal, noncommercial)
+## 在 Venera 中添加
 
-The original adapter uses the documented official JSON API
-(https://xkcd.com/json.html). Its static comics are by Randall Munroe under
-[CC BY-NC 2.5](https://xkcd.com/license.html); the source is intended only for
-noncommercial personal reading and preserves attribution and original links.
-Latest comic and exact numeric search use one metadata request each. Static
-images only; interactive comics are not supported. No accounts, scraping,
-archive crawl, mirrored images or bulk downloads. Published config contains
-only the adapter and source metadata, not any comics. The plugin URL can be
-filled in when the independent repository is created; users can import the
-local JS for testing in the meantime.
+1. 打开「漫画源」→「漫画源列表」。
+2. 在「仓库地址」填入下方链接，点「刷新」。
+3. 找到想用的来源，点「添加」。
 
-Local fixture tests exercise the actual Venera JS API through assets/init.js
-in staging CI, and a documented mock in the independent repository. These are
-protocol/contract tests with synthetic data, not live source or phone tests.
-Do not claim actual QuickJS device verification until performed.
+```text
+https://raw.githubusercontent.com/Road-White/venera-comic-configs/main/index.json
+```
 
-1. Review the source's terms, copyright and plugin license, then record
-   rightsUrl and lastReviewed (UTC date), and bump version.
-2. Add an approved local JS file or approved HTTPS plugin URL. Read and verify
-   the code before publication; CI does not execute arbitrary or download plugins; only the named reviewed
-   xkcd, Pepper&Carrot and Browserling adapters are run against synthetic fixtures.
-3. Run python3 validate.py to generate the compatible index; run
-   python3 -m unittest discover -s tests, python3 validate.py --check and
-   node --test tests/*.test.js.
-4. Configure the index URL in Venera's Comic Source settings only after the
-   repository is actually hosted and accessible. Private raw URLs may require
-   authentication; never embed tokens in URLs. Host only approved metadata
-   when using a public index.
+也可以下载单个 `.js` 文件，在「漫画源」→「使用配置文件」中选择它。漫画源脚本会在应用中执行，请只导入你信任的配置。
 
-Weekly CI validates syntax, uniqueness, local file existence, generated index
-and review age (90 days). It does not automatically test third-party websites
-or assume availability; manually check documented source URLs and terms,
-disable stale/broken/unauthorized sources, increment version of changed plugins.
+## 当前来源
 
-## Pepper&Carrot (independent reader)
+### Pepper&Carrot（小辣椒与萝卜头）
 
-[Pepper&Carrot](https://www.peppercarrot.com/en/webcomics/peppercarrot.html)
-by David Revoy and contributors is licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-The artwork is unchanged. Each edition retains the full final credits page,
-including translation and proofreading credits. No affiliation or endorsement.
-See the author's [attribution guidance](https://www.peppercarrot.com/en/documentation/120_License_best_practices.html)
-and [October 2026 statement against AI-generated derivatives](https://www.davidrevoy.com/article1178/license-update-ai-derivation-prohibited-on-all-my-art-lore-stories-and-comics).
-This independent adapter is software for displaying original, unmodified image
-files only; no AI-generated artwork, story, translation or derivative is made.
-Episode details also link to the official edition's full attribution page.
+可按英文标题、官方简体中文标题、系列名或话数查找，例如 `此心彼愿`、`ep07`、`第7话`。英文版和简体中文版按官方目录分别列出。截至 2027 年 1 月 1 日，适配器已核对 39 话的官方简体中文标题。新话可先用英文标题或话数查找。
 
-Browse or search by English directory title, official Simplified Chinese
-episode title (e.g. 此心彼愿), series name (Pepper&Carrot / 小辣椒与萝卜头),
-or episode number (e.g. ep07, 第7话 or 第7集). English and 简体中文 appear
-separately only when listed; the existing result titles and IDs are unchanged.
-The adapter embeds the official titles for the 39 Simplified Chinese editions
-verified on 2027-01-01 against the [official Chinese directory](https://www.peppercarrot.com/cn/webcomics/peppercarrot.html)
-and v1 metadata. Titles are existing official metadata by David Revoy and
-contributors (CC BY 4.0), with per-edition attribution links retained.
-No title translation was generated. Match by full episode directory name and
-use aliases only when the current API confirms that a Chinese edition exists.
-Future episodes can still be found by English title or number until their
-official Chinese metadata is explicitly reviewed and added.
-The [official API guide](https://www.peppercarrot.com/go/documentation/130_API.html)
-describes the low-res path and inclusive numbering. Use the current
-[v1 metadata](https://www.peppercarrot.com/0_sources/episodes-v1.json)
-with name, translated_languages and explicit pages, including GIFs.
-The [official site](https://www.peppercarrot.com/en/) labels cn as Chinese
-(Simplified). One metadata GET per operation. Covers are intentionally blank.
-Only opening an edition returns its page URLs. No image mirror or crawler.
+作品由 David Revoy 及贡献者创作，采用 CC BY 4.0。适配器展示官方原图，保留译者、校对者等完整署名页，并在详情链接到相应官方版本。简体中文标题沿用官方译名。每次操作读取一次官方元数据，打开某个版本时才返回该版本的页面地址。 [官方中文目录](https://www.peppercarrot.com/cn/webcomics/peppercarrot.html) · [API 文档](https://www.peppercarrot.com/go/documentation/130_API.html) · [授权与署名指南](https://www.peppercarrot.com/en/documentation/120_License_best_practices.html) · [作者关于 AI 衍生作品的说明](https://www.davidrevoy.com/article1178/license-update-ai-derivation-prohibited-on-all-my-art-lore-stories-and-comics)
 
-To check an already saved metadata snapshot offline with the real JS API,
-run `VENERA_INIT_JS=/path/to/assets/init.js PEPPER_INDEX_FILE=/path/to/episodes-v1.json node --test tests/peppercarrot.test.js`.
-An optional `PEPPER_CN_TITLES_FILE` JSON object mapping official episode directory
-names to the Chinese directory's existing titles independently checks the embedded
-alias table. Keep source snapshots local, not mirrored in this repository.
-This checks metadata search and URL generation only. It does not verify live image
-delivery or device rendering.
+### xkcd
 
-## Browserling Webcomic (personal, noncommercial)
+可查看最新一幅漫画，或输入准确编号查找，例如 `123`。每次查询向官方 JSON API 请求一次元数据。适配器支持静态漫画，详情保留 Randall Munroe 的署名和原作链接。作品采用 CC BY-NC 2.5，供个人非商业阅读。 [官方 API](https://xkcd.com/json.html) · [作品许可](https://xkcd.com/license.html)
 
-[Browserling's webcomic](https://comic.browserling.com/) expressly licenses
-its cartoons and jokes under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
-Use this independent adapter only for noncommercial personal reading.
-Attribution, link to the original cartoon and license remain visible in details;
-the original image is displayed unchanged. No affiliation, image mirroring,
-archive download, proxy circumvention, account or paid service.
+### Browserling Webcomic
 
-The [author's official API manual](https://comic.browserling.com/manual)
-documents [cartoons.json](https://comic.browserling.com/cartoons.json). One GET
-per explicit browse, search, details or reader operation; title/tag matching
-is performed locally in returned metadata. Search by English title, topic
-(e.g. math), or exact positive ID (e.g. 103), no general Chinese-title search.
-The archive contains 103 cartoons as of review; latest existing entry is 2019,
-not a live weekly release promise. Pagination is local to each response;
-covers are blank to avoid prefetching images. Only the selected reader returns
-a single same-host static PNG URL.
+可按英文标题、主题或准确编号查找，例如 `math`、`103`。每次操作读取一次官方索引，搜索和分页在本地完成，打开漫画时才返回对应的原始 PNG 地址。作品采用 CC BY-NC 4.0，供个人非商业阅读，详情保留署名、原作链接和许可。截至 2027 年 1 月 1 日复核，索引包含 103 幅漫画，最后一幅发布于 2019 年。站点访问情况可能因网络而异。 [官方漫画站与许可](https://comic.browserling.com/) · [官方 API 手册](https://comic.browserling.com/manual)
 
-Reviewed 2027-01-01. On macOS a normal anonymous GET obtained HTTP 200,
-application/json, 346,015 bytes and 103 IDs (1–103), all PNG URLs on the
-official host. An earlier cloud GET returned 403; access can differ by
-environment, and the plugin surfaces errors rather than bypassing them.
-No image was downloaded during validation. Synthetic tests use the actual
-Venera JS API when VENERA_INIT_JS is provided. A local, uncommitted projection
-of the observed official metadata also verified all 103 original page URLs
-via that API; no real QuickJS device or image delivery test yet.
-No third-party website is contacted by CI.
+## 维护与验证
+
+[`catalog.json`](catalog.json) 记录来源状态、授权地址和复核日期。运行 `python3 validate.py`，将已复核且启用的条目生成到 [`index.json`](index.json)。Venera 根据列表加载脚本，相对路径以 `index.json` 所在目录为基准。
+
+变更来源前，先人工复核站点使用条款、作品许可和脚本。确认后填写 `rightsUrl`、更新 UTC 日期 `lastReviewed`，并提高变更条目的版本号。复核过期、不可用或缺少授权的来源应停用。请勿在列表地址中嵌入访问令牌。
+
+```sh
+python3 validate.py
+python3 -m unittest discover -s tests
+python3 validate.py --check
+node --test tests/*.test.js
+```
+
+每周 CI 检查目录结构、键唯一性、脚本文件、索引一致性和 90 天复核期限。适配器测试使用合成样本，覆盖元数据、搜索和页面地址生成。站点可达性和设备渲染需单独验证。
+
+如已在本地保存官方 Pepper&Carrot 元数据，可结合 Venera 的实际 JS API 复查搜索和地址生成。可选的 `PEPPER_CN_TITLES_FILE` 指向官方话目目录名到简体中文标题的本地 JSON 映射。快照留在本地。
+
+```sh
+VENERA_INIT_JS=/path/to/assets/init.js \
+PEPPER_INDEX_FILE=/path/to/episodes-v1.json \
+node --test tests/peppercarrot.test.js
+```
