@@ -2,7 +2,7 @@
 
 Independent repository starter. Venera's actual Comic Source UI consumes
 a JSON array containing name, key, version and fileName, plus optional
-absolute url. Relative JS files are resolved next to index.json. Never add
+absolute url and bounded plain-text description. Relative JS files are resolved next to index.json. Never add
 unreviewed or unauthorized plugins. Only reviewed, active entries in catalog.json are generated into index.json.
 
 ## First reviewed source: xkcd (personal, noncommercial)
@@ -27,7 +27,7 @@ Do not claim actual QuickJS device verification until performed.
    rightsUrl and lastReviewed (UTC date), and bump version.
 2. Add an approved local JS file or approved HTTPS plugin URL. Read and verify
    the code before publication; CI does not execute arbitrary or download plugins; only the named reviewed
-   xkcd and Pepper&Carrot adapters are run against synthetic fixtures.
+   xkcd, Pepper&Carrot and Browserling adapters are run against synthetic fixtures.
 3. Run python3 validate.py to generate the compatible index; run
    python3 -m unittest discover -s tests, python3 validate.py --check and
    node --test tests/*.test.js.
@@ -67,3 +67,32 @@ Only opening an edition returns its page URLs. No image mirror or crawler.
 To check an already saved metadata snapshot offline with the real JS API,
 run `VENERA_INIT_JS=/path/to/assets/init.js PEPPER_INDEX_FILE=/path/to/episodes-v1.json node --test tests/peppercarrot.test.js`.
 This checks URL generation only. It does not verify live image delivery or device rendering.
+
+## Browserling Webcomic (personal, noncommercial)
+
+[Browserling's webcomic](https://comic.browserling.com/) expressly licenses
+its cartoons and jokes under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+Use this independent adapter only for noncommercial personal reading.
+Attribution, link to the original cartoon and license remain visible in details;
+the original image is displayed unchanged. No affiliation, image mirroring,
+archive download, proxy circumvention, account or paid service.
+
+The [author's official API manual](https://comic.browserling.com/manual)
+documents [cartoons.json](https://comic.browserling.com/cartoons.json). One GET
+per explicit browse, search, details or reader operation; title/tag matching
+is performed locally in returned metadata. Search by English title, topic
+(e.g. math), or exact positive ID (e.g. 103), no general Chinese-title search.
+The archive contains 103 cartoons as of review; latest existing entry is 2019,
+not a live weekly release promise. Pagination is local to each response;
+covers are blank to avoid prefetching images. Only the selected reader returns
+a single same-host static PNG URL.
+
+Reviewed 2027-01-01. On macOS a normal anonymous GET obtained HTTP 200,
+application/json, 346,015 bytes and 103 IDs (1–103), all PNG URLs on the
+official host. An earlier cloud GET returned 403; access can differ by
+environment, and the plugin surfaces errors rather than bypassing them.
+No image was downloaded during validation. Synthetic tests use the actual
+Venera JS API when VENERA_INIT_JS is provided. A local, uncommitted projection
+of the observed official metadata also verified all 103 original page URLs
+via that API; no real QuickJS device or image delivery test yet.
+No third-party website is contacted by CI.
