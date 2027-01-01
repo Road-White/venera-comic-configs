@@ -33,7 +33,16 @@ function instance(reply) {
     const source = vm.runInContext(`(() => { ${plugin}
       return new PepperCarrotOfficial();
     })()`, context);
-    return {source, calls};
+    // Mirror the Dart parser's registry assignment and search invocation.
+    context.fixtureSource = source;
+    vm.runInContext(`
+      ComicSource.sources ??= {};
+      ComicSource.sources.peppercarrot_official = fixtureSource;
+    `, context);
+    const search = query => vm.runInContext(
+        `ComicSource.sources.peppercarrot_official.search.load(${JSON.stringify(query)}, [], 1)`,
+        context);
+    return {source, calls, search};
 }
 
 const site = "https://www.peppercarrot.com";
@@ -55,6 +64,31 @@ test("browse and search use only metadata, with exact numbers and available tran
     assert.equal((await source.explore[0].load(2)).comics.length, 0);
     assert.deepEqual(calls, Array(7).fill(index));
     await assert.rejects(setup([{...row,translated_languages:["en"]}]).source.comic.loadEp("cn-7"));
+});
+
+test("official Chinese title, series and numbered aliases route to the correct bilingual episode", async () => {
+    const officialRow = {...row, name: "ep07_The-Wish"};
+    const {search, calls} = setup([officialRow]);
+    for (const query of ["The Wish", "ep07", "第7话", "第7集", "第 ７ 集", "此心彼愿",
+        "彼愿", "第7集：此心彼愿", "小辣椒与萝卜头"]) {
+        const result = await search(query);
+        assert.deepEqual(Array.from(result.comics, comic => comic.id), ["en-7", "cn-7"]);
+        assert.equal(result.maxPage, 1);
+    }
+    for (const query of ["17", "第8集", "不存在的标题"]) {
+        assert.equal((await search(query)).comics.length, 0);
+    }
+    assert.deepEqual(calls, Array(12).fill(index));
+});
+
+test("never assign an alias to an unreviewed directory or unavailable Chinese edition", async () => {
+    assert.equal((await setup().search("此心彼愿")).comics.length, 0);
+    const onlyEnglish = setup([{...row, name: "ep07_The-Wish", translated_languages: ["en"]}]);
+    assert.equal((await onlyEnglish.search("此心彼愿")).comics.length, 0);
+    assert.equal((await onlyEnglish.search("第7集")).comics.length, 1);
+    const failure = instance(() => ({status:503, body:""}));
+    await assert.rejects(failure.search("此心彼愿"), /index unavailable/);
+    assert.deepEqual(failure.calls, [index]);
 });
 
 test("details link to original and reader preserves title, animation and final credits", async () => {
@@ -91,8 +125,20 @@ test("reject invalid IDs before GET and fail closed on unsafe, incomplete or amb
 
 if (process.env.PEPPER_INDEX_FILE) test("offline official snapshot", async () => {
     const rows = JSON.parse(fs.readFileSync(process.env.PEPPER_INDEX_FILE, "utf8"));
-    const {source,calls} = setup(rows);
+    const {source,calls,search} = setup(rows);
     const {comics} = await source.explore[0].load(1);
+    // Validate the versioned title table against the official snapshot when supplied.
+    // The snapshot contains only metadata; these search calls use injected replies.
+    if (process.env.PEPPER_CN_TITLES_FILE) {
+        const officialTitles = JSON.parse(fs.readFileSync(process.env.PEPPER_CN_TITLES_FILE, "utf8"));
+        assert.deepEqual(JSON.parse(JSON.stringify(source._cnTitles)), officialTitles);
+    }
+    for (const r of rows.filter(r => r.translated_languages.includes("cn"))) {
+        const alias = source._cnTitles[r.name];
+        if (!alias) continue; // Newly added episodes require an explicit title review.
+        const id = "cn-" + Number(r.name.split("_")[0].slice(2));
+        assert.ok((await search(alias)).comics.some(comic => comic.id === id));
+    }
     assert.equal(comics.length, rows.reduce((n,r) => n+["en","cn"].filter(l=>r.translated_languages.includes(l)).length,0));
     let pages = 0;
     for (const comic of comics) {

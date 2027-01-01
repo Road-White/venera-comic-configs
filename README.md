@@ -54,8 +54,18 @@ This independent adapter is software for displaying original, unmodified image
 files only; no AI-generated artwork, story, translation or derivative is made.
 Episode details also link to the official edition's full attribution page.
 
-Browse or search by English directory title, series name or episode number
-(e.g. ep07 or 第7话). English and 简体中文 appear separately only when listed.
+Browse or search by English directory title, official Simplified Chinese
+episode title (e.g. 此心彼愿), series name (Pepper&Carrot / 小辣椒与萝卜头),
+or episode number (e.g. ep07, 第7话 or 第7集). English and 简体中文 appear
+separately only when listed; the existing result titles and IDs are unchanged.
+The adapter embeds the official titles for the 39 Simplified Chinese editions
+verified on 2027-01-01 against the [official Chinese directory](https://www.peppercarrot.com/cn/webcomics/peppercarrot.html)
+and v1 metadata. Titles are existing official metadata by David Revoy and
+contributors (CC BY 4.0), with per-edition attribution links retained.
+No title translation was generated. Match by full episode directory name and
+use aliases only when the current API confirms that a Chinese edition exists.
+Future episodes can still be found by English title or number until their
+official Chinese metadata is explicitly reviewed and added.
 The [official API guide](https://www.peppercarrot.com/go/documentation/130_API.html)
 describes the low-res path and inclusive numbering. Use the current
 [v1 metadata](https://www.peppercarrot.com/0_sources/episodes-v1.json)
@@ -66,7 +76,11 @@ Only opening an edition returns its page URLs. No image mirror or crawler.
 
 To check an already saved metadata snapshot offline with the real JS API,
 run `VENERA_INIT_JS=/path/to/assets/init.js PEPPER_INDEX_FILE=/path/to/episodes-v1.json node --test tests/peppercarrot.test.js`.
-This checks URL generation only. It does not verify live image delivery or device rendering.
+An optional `PEPPER_CN_TITLES_FILE` JSON object mapping official episode directory
+names to the Chinese directory's existing titles independently checks the embedded
+alias table. Keep source snapshots local, not mirrored in this repository.
+This checks metadata search and URL generation only. It does not verify live image
+delivery or device rendering.
 
 ## Browserling Webcomic (personal, noncommercial)
 
