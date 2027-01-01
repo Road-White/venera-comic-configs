@@ -66,6 +66,12 @@ def render(catalog, root, today):
             item = {k: entry[k] for k in ("name", "fileName", "key", "version")}
             if url is not None:
                 item["url"] = url
+            description = entry.get("description")
+            if description is not None:
+                if (not isinstance(description, str) or not description.strip()
+                        or len(description) > 300 or any(ord(c) < 32 or ord(c) == 127 for c in description)):
+                    raise ValueError("Invalid optional source description")
+                item["description"] = description
             published.append(item)
     return sorted(published, key=lambda x: x["key"])
 
