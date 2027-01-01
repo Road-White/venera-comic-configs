@@ -1,14 +1,23 @@
 [
   {
+    "name": "Browserling Webcomic (personal, noncommercial)",
+    "fileName": "browserling_official_personal.js",
+    "key": "browserling_official_personal",
+    "version": "1.0.0",
+    "description": "Search English title, topic or exact number, e.g. math or 103 / 英文标题、标签或编号"
+  },
+  {
     "name": "Pepper&Carrot (unofficial reader)",
     "fileName": "peppercarrot_official.js",
     "key": "peppercarrot_official",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "description": "Search title or episode, e.g. ep07 / 英文标题或第7话"
   },
   {
     "name": "xkcd (personal, noncommercial)",
     "fileName": "xkcd_official_personal.js",
     "key": "xkcd_official_personal",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "description": "Search exact comic number, e.g. 123 / 输入编号，不支持标题搜索"
   }
 ]

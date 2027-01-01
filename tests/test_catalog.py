@@ -14,6 +14,13 @@ class CatalogTests(unittest.TestCase):
         result = render({"schemaVersion":1,"sources":[FIXTURE]},pathlib.Path("."),TODAY)
         self.assertEqual(set(result[0]), {"key","name","version","fileName","url"})
 
+    def test_optional_description(self):
+        source = dict(FIXTURE, description="输入编号 / exact number 123")
+        self.assertEqual(render({"schemaVersion":1,"sources":[source]},pathlib.Path("."),TODAY)[0]["description"], source["description"])
+        for bad in ("", "a"*301, "line\nline", 1):
+            with self.assertRaises(ValueError):
+                render({"schemaVersion":1,"sources":[dict(source,description=bad)]},pathlib.Path("."),TODAY)
+
     def test_duplicate_and_unsafe_path(self):
         for items in ([FIXTURE,FIXTURE],[dict(FIXTURE,fileName="../fixture.js")]):
             with self.assertRaises(ValueError):
