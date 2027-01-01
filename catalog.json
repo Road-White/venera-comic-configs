@@ -14,12 +14,12 @@
     {
       "key": "peppercarrot_official",
       "name": "Pepper&Carrot (unofficial reader)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "fileName": "peppercarrot_official.js",
       "rightsUrl": "https://www.peppercarrot.com/en/documentation/120_License_best_practices.html",
       "status": "active",
-      "lastReviewed": "2026-12-30",
-      "description": "Search title or episode, e.g. ep07 / 英文标题或第7话"
+      "lastReviewed": "2027-01-01",
+      "description": "Search English/official Simplified Chinese titles or episode numbers, e.g. ep07 / 此心彼愿 / 第7集"
     },
     {
       "key": "browserling_official_personal",
